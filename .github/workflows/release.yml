@@ -1,0 +1,64 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install
+
+      - run: node build.mjs
+
+      - name: Generate version
+        id: version
+        shell: bash
+        run: |
+          if [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          else
+            echo "tag=dev-$(date +%Y%m%d)-${GITHUB_SHA:0:7}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.version.outputs.tag }}
+          body: |
+            ## 🎵 baka-zan ${{ steps.version.outputs.tag }}
+
+            Bilibili 直播间点赞监听 + 音频联动 EXE 构建。
+
+            ### 使用
+            1. 下载 `login.exe` + `zan.exe`
+            2. 准备 `config.json` 和 `.wav` 音频文件，放在同一目录
+            3. 先运行 `login.exe` 扫码登录，再运行 `zan.exe` 启动
+
+            ### 文件
+            - `login.exe` — 扫码获取 Bilibili Cookie
+            - `zan.exe` — 点赞监听 + 音频联动
+          files: |
+            dist/login.exe
+            dist/zan.exe
+
+      - name: Upload artifacts (dev)
+        if: "!startsWith(github.ref, 'refs/tags/')"
+        uses: actions/upload-artifact@v4
+        with:
+          name: baka-zan-${{ steps.version.outputs.tag }}
+          path: |
+            dist/login.exe
+            dist/zan.exe

@@ -1,0 +1,18 @@
+{
+  "注释1": "直播间ID",
+  "roomId": 7163508, 
+  "注释2": "音频文件路径",
+  "audioFile": "./zan.wav",
+  "注释3": "最大播放次数",
+  "maxPlays": 10,
+  "注释4": "运行模式,single:无论多少点赞只播放一次,multi:几个赞播放几次，最多不超过maxPlays",
+  "mode": "multi",
+  "注释5": "multi模式下每次播放间隔（毫秒），0为无间隔",
+  "interval": 200,
+  "注释6": "音量 0-100（需安装ffmpeg使ffplay可用）",
+  "volume": 100,
+  "注释7": "combo触发阈值，Δ>=该值时触发combo音效，0=关闭",
+  "comboThreshold": 5,
+  "注释8": "combo音效文件路径",
+  "comboAudioFile": "./combo.wav"
+}

@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "bili-live-listener": "^1.0.6",
+    "ffmpeg-static": "^5.3.0",
+    "koffi": "^2.16.2",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.19.0",
+    "esbuild": "^0.28.0",
+    "postject": "^1.0.0-alpha.6"
+  }
+}
